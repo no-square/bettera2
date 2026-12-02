@@ -1,4 +1,4 @@
-# BA2
+# BETTER A2 (BA2)
 ### Character intelligence. Combat analysis. World exploration.
 
 BA2 is an integrated Windows desktop companion for **AION 2 Global Steam**, designed to bring character data, combat performance, world information and session history into one consistent workspace.
