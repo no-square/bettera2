@@ -1,95 +1,124 @@
-# BA2 Roadmap
+# Better A2 Roadmap
 
-Updated: 2026-11-24
+Updated: 2026-12-09
 
-Current milestone: **v0.0.5-beta.1 local test build**. A local portable package has been built; no release archive or publication was created by this rebuild.
+Current beta: **Better A2 0.1-beta.1**, published under the technical tag [v0.1.0-beta.1](https://github.com/no-square/bettera2/releases/tag/v0.1.0-beta.1). The three-component tag keeps older updater clients compatible; the displayed version remains 0.1-beta.1.
 
 ## Status guide
 
-- **Included in the local test build:** source and packaged components have been checked; this is not full gameplay certification.
-- **In progress:** implemented work still needs controlled in-game acceptance or tuning.
-- **Later evaluation:** a possible follow-up, not a committed feature for this release.
-- **Removed / out of scope:** not included in the current implementation plan.
+- **Implemented / packaged:** present in the current beta, not a guarantee of every gameplay scenario.
+- **Published:** the release is present on GitHub.
+- **Pending live acceptance:** requires controlled in-game verification or tuning.
+- **Later evaluation:** not a committed feature or delivery date.
+- **Removed / out of scope:** not included in the current plan.
 
-## Included in the local v0.0.5-beta.1 test build
+## Implemented and packaged — 0.1-beta.1 offset maintenance
 
-### Ground obstacle recovery
+- [x] Check the five current core globals, discover updates and import compatible full BA2 profiles without silently replacing the active file.
+- [x] Offer explicit Apply & reconnect for verified changed values; executable-size metadata alone is not an update.
+- [x] Retain validated core candidates after an incomplete instruction-reference scan and report discovery completeness separately.
+- [x] Use a distinct incomplete-candidate state and warning/consent dialog. Normal Apply cannot bypass that review.
+- [x] Revalidate the candidate against the stored-profile path before application; reject failed or incomplete confirmation.
+- [x] Check PID creation identity, executable fingerprint, supported layouts, World continuity and unchanged active profile.
+- [x] Preserve cancellation, exclusive update locking, .bak backup and atomic replacement.
+- [x] Stop native/input and telemetry readers before maintenance; reconnect without automatically resuming F9, routes or MOBFARM.
+- [x] Preserve same-session packet-decoder information during reader reconnection.
+- [x] Prefer the unique readable game-window owner among multiple readable processes; retain explicit PID preference and ambiguity refusal.
+- [x] Provide responsive controls, expandable evidence and report export.
+- [x] Include the complete 204-entry BA2 profile; do not substitute the incompatible standalone BE profile.
+- [x] Support version comparison for both the display alias and canonical three-component tags.
 
-- [x] Track progress toward the commanded waypoint; back-and-forth jitter does not reset the stall timer.
-- [x] Remember failed directions locally for a bounded time and try successive detour legs.
-- [x] Bound recovery attempts and preserve the selected target while trying a usable approach.
-- [x] Rotate collision surveys across actor pages and streaming levels; retain recent observations between passes.
-- [x] Use transformed supported box-collision footprints with capsule clearance and height filtering.
+**Scope:** five core globals and supported layouts are checked, not every client field. Incomplete discovery cannot exclude undiscovered alternatives. No target function calls or game-memory writes are added by offset maintenance.
+
+### Pending offset acceptance
+
+- [ ] Complete live check/find/import/application and reader reconnection tests.
+- [ ] Exercise incomplete-scan consent, cancellation, failed confirmation and stale process/world/profile refusal.
+- [ ] Confirm preservation of decoded character data and inactive automation after reconnect.
+- [ ] Check the confirmation dialog at narrow widths and during background refresh.
+
+## Implemented and inherited — route gathering
+
+- [x] Gather selected ground resources and Odyle along map-created or recorded ground/air corridors.
+- [x] Preserve unknown map-waypoint height on forward rejoin; retain recorded altitude/XYZ checks and action boundaries.
+- [x] Use minimum takeoff FP, low-FP landing and Resume FP with route-local recovery; do not hand route playback to MOBFARM.
+- [x] Preserve route progress and exclude recovery time from gathering deadlines.
+- [x] Use close Odyle approach and confirmed ground-node landing within 4 m total XYZ distance.
+- [x] Restore settled optional remount after vanished/partial Odyle or FP recovery, with recorded-C suppression and flight-continuation exclusions.
+- [x] Keep dedicated airborne Gem handling and zonal F9/MOBFARM hybrid ownership separate.
+- [ ] Complete live mixed-route, low/unknown FP, repeated recovery, disappearance, partial gathering, mounting and stop acceptance.
+
+The FP-percentage lap-restart option in standalone BE 3.3 has not been ported to BA2 by this offset-maintenance release.
+
+## Implemented and inherited — ground obstacle recovery
+
+- [x] Track progress toward the commanded waypoint; wall jitter does not reset the stall timer.
+- [x] Remember failed local directions for a bounded interval and try successive detour legs.
+- [x] Preserve selected targets during bounded recovery, then use the existing defer/pause behavior.
+- [x] Rotate collision surveys across actor pages/streaming levels and retain recent observations.
+- [x] Use supported transformed box footprints with capsule clearance and height filtering.
 - [x] Retain approximate fallback for unsupported geometry and shallow-water handling.
 
-**Status:** included in the test package. This is bounded local recovery, not a complete navigation mesh or a guarantee that every obstacle is passable.
+This is bounded local recovery, not a complete navigation mesh or a guarantee that every obstacle is passable.
 
-### Hybrid zonal F9 / MOBFARM
+### Pending navigation acceptance
+
+- [ ] Reproduce walls, corners, narrow passages, steps and height changes with F9/MOBFARM.
+- [ ] Verify forward progress, target retention, bounded detours and eventual deferral/pause.
+- [ ] Check shallow water, doorways, overhead objects and unsupported meshes.
+- [ ] Measure survey latency/rebuild cost in populated and streaming areas; tune from recorded failures.
+
+## Implemented and inherited — zonal F9 / MOBFARM hybrid
 
 - [x] Keep one logical F9 session through gathering and FP-recovery farming.
-- [x] At low FP, finish the current gathering attempt, land and confirm Ground before starting MOBFARM in the shared circle.
-- [x] Keep MOBFARM active until **Resume at FP**, not **FP required to take off**.
-- [x] Carry F9's latched recovery request into the hybrid controller when the exact low-FP airborne sample was missed.
-- [x] Enter hybrid recovery when grounded below the takeoff requirement instead of leaving ordinary F9 idle.
-- [x] Finish existing combat at Resume FP; do not start new ordinary targets during that handoff.
-- [x] Return to farming if FP drops below Resume while finishing combat.
-- [x] Release combat input before gathering resumes; inactive F9 standby/batch handling must not disturb the farming owner's input.
-- [x] Support repeated recovery cycles without restarting F9.
-- [x] Preserve shared-circle/material filters, stop behavior and cancellation on unsafe context.
+- [x] At low FP, finish the attempt, land and confirm Ground before starting MOBFARM in the shared circle.
+- [x] Farm until observed Resume FP, not minimum takeoff FP; preserve the recovery latch across repeated cycles.
+- [x] Finish current combat at the handoff threshold; avoid starting new ordinary targets while handing back to gathering.
+- [x] Continue farming if FP drops below Resume while combat completes.
+- [x] Release combat input before gathering resumes; preserve exclusive input ownership.
+- [x] Retain shared-circle/material filters, explicit stop and unsafe-context cancellation.
+- [x] Preserve the farming owner during a bounded, input-released Unknown ground gap after automatic vaults/short falls; prolonged gaps or confirmed flight still stop.
 
-**Observed constraint:** skill use pauses FP regeneration. Recovery can therefore be slow and uneven; no fixed recovery rate or efficiency gain is promised. The controller waits for observed Resume FP rather than assuming that combat restores FP at the idle rate.
+**Observed constraint:** skill use pauses FP regeneration. Recovery may be slow/uneven; the controller waits for observed FP rather than assuming the idle recovery rate.
 
-**Validation:** 66 native hybrid checks, three settings checks and the settings-view check pass. Three repeated cycles are covered offline. The rebuilt package contains the corrected native module; all 581 runtime component hashes were verified. These results do not replace live acceptance.
+### Pending hybrid acceptance
 
-### Build Advisor removal
+- [ ] Repeat F9 -> landing -> MOBFARM -> Resume FP -> finish combat -> F9 over several live cycles.
+- [ ] Verify skill-interrupted recovery, no-mob recovery, new attackers and FP drops during handoff.
+- [ ] Check batch pauses, material filters and shared-circle boundaries.
+- [ ] Exercise manual stop/input, focus/menu loss, death, unknown data and world/character changes.
+- [ ] Confirm exclusive input ownership and automatic-vault/short-fall recovery in game.
 
-- [x] Remove the workspace, recommendations, comparison modules, dedicated reference catalogs/importers and optional Dwell lookup.
-- [x] Keep normal Character readings, including observed equipment, skills and progression data.
-- [x] Verify that removed frontend modules and the compiled Dwell backend are absent from the test package.
+## Build Advisor — removed
 
-**Reason:** the available build references do not provide enough verified Global-specific evidence. Korean builds can use different items/cards/Arcana; combining several databases can introduce conflicting recommendations. Some API integrations also require registered applications and credentials.
+- [x] Remove its workspace, recommendations/comparisons, dedicated reference catalogs/importers and optional Dwell lookup.
+- [x] Preserve ordinary Character equipment, skills and progression readings.
 
-## In progress — live acceptance and tuning
+Available references did not establish sufficiently reliable Global-specific recommendations; Korean item/card/Arcana differences and conflicting databases remain a data-quality problem. No automatic return is planned. A future proposal needs verified references, suitable tools and a separate scope review.
 
-### Priority 1: repeat the complete hybrid cycle
+## Distribution and validation
 
-- [ ] Test F9 -> low FP -> confirmed landing -> MOBFARM -> Resume FP -> finish combat -> F9 for several uninterrupted cycles.
-- [ ] Confirm minimum takeoff FP never ends the recovery-farming phase early.
-- [ ] Verify skill-interrupted regeneration, no-mob recovery, new attackers and FP drops during combat completion.
-- [ ] Verify batch pauses and material filters inside the shared circle.
-- [ ] Check explicit stop, manual input, focus/menu loss, death, unknown FP/player data and world/character changes.
-- [ ] Confirm input is never sent concurrently by gathering and MOBFARM.
+- [x] Build and publish 0.1-beta.1 under v0.1.0-beta.1.
+- [x] Keep only the launcher and separate updater as files in the portable root; supporting files remain in subfolders.
+- [x] Verify the frozen application version, candidate workflow, all 581 runtime component hashes, ZIP CRC and manifest SHA256.
+- [x] Pass 71 focused Python tests, 11 JavaScript tests and the native read-gap fixture.
+- [x] Exclude local captures, logs, personal settings and saved runtime records from release assets.
+- [ ] Validate real update installation, rollback/preservation behavior and controlled gameplay acceptance.
+- [ ] Refresh illustrated guidance after the current interface has been tested.
 
-### Priority 2: finish ground-navigation acceptance
+These focused checks are not a claim that the entire historical test suite or every live scenario passes.
 
-- [ ] Reproduce walls, corners, narrow passages, steps and height changes with F9 and MOBFARM.
-- [ ] Verify waypoint progress, target retention, bounded detours and eventual target deferral.
-- [ ] Check shallow water, transformed meshes, doorways, overhead objects and unsupported-geometry fallbacks.
-- [ ] Measure survey coverage latency and rebuild cost in populated/streaming areas.
-- [ ] Tune from recorded failures; passing offline tests does not establish universal pathfinding reliability.
-
-### Priority 3: prepare distribution after acceptance
-
-- [ ] Finish controlled gameplay testing and record remaining known limitations.
-- [ ] Refresh the English changelog and usage guidance to match tested behavior.
-- [ ] Preserve local settings/history/routes and validate update installation.
-- [ ] Create the release archive and publish only after a separate explicit request.
-- [ ] Exclude local profiles, captures, logs and personal settings from distributed assets.
-
-## Later evaluation — not committed to this release
+## Later evaluation — no committed delivery
 
 - Verified passage networks combined with local final-approach recovery.
 - Additional collision primitive/component coverage and measured terrain/step constraints.
-- Usable client navigation-mesh data, if availability and correctness can be established.
+- Usable navigation-mesh data, if availability and correctness can be established.
 
-These are alternatives to evaluate after the current controller has been tested, not already implemented features or guaranteed engine navigation calls.
+## Outside the current plan
 
-## Removed or outside the current plan
+- Route-to-MOBFARM handoff: route-local FP recovery remains separate from the zonal hybrid.
+- A complete new terrain pathfinder or guaranteed safe terrain clearance.
+- Underwater gathering.
+- Automatic resumption after unresolved context changes.
 
-- **Build Advisor:** no active implementation or automatic return is planned. Verified Global build references and useful online/offline tools are welcome; any future revival needs a separate scope and data-quality review.
-- **Hybrid recorded-route playback:** excluded from the first zonal F9 implementation; no delivery date is assigned.
-- **A complete new terrain pathfinder:** not part of the present local obstacle-recovery work.
-- **Underwater gathering:** not included in v0.0.5-beta.1.
-- **Full automatic quest leveling / SL:** not part of this BA2 release roadmap.
-
-BE 3.2 has its own roadmap. A feature or fix in one product is not automatically implemented or released in the other.
+BE has its own roadmap. A feature, fix or acceptance result in one product is not automatically present in the other.
