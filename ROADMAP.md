@@ -1,6 +1,6 @@
 # Better A2 Roadmap
 
-Updated: 2026-12-09
+Updated: 2026-12-14
 
 Current beta: **Better A2 0.1-beta.1**, published under the technical tag [v0.1.0-beta.1](https://github.com/no-square/bettera2/releases/tag/v0.1.0-beta.1). The three-component tag keeps older updater clients compatible; the displayed version remains 0.1-beta.1.
 
@@ -107,6 +107,32 @@ Available references did not establish sufficiently reliable Global-specific rec
 - [ ] Refresh illustrated guidance after the current interface has been tested.
 
 These focused checks are not a claim that the entire historical test suite or every live scenario passes.
+
+## Planned functional additions - approved 2026-12-14
+
+These items are approved roadmap work, not implemented features or a release-date commitment.
+
+### Route queue
+
+- [ ] Create and edit an ordered queue of saved routes, with per-entry repetition and an explicit end-of-queue action.
+- [ ] Finish the current entry before starting the next; preserve each route's gathering mode, FP rules and required recorded actions.
+- [ ] Validate world, route availability and a usable connection between entries. Do not invent a safe passage or silently change worlds.
+- [ ] Provide queue start/pause/resume/stop controls and stop or hold on an invalid entry instead of skipping required actions blindly.
+
+### Automatic recovery after a manual pause
+
+- [ ] Add a configurable inactivity timeout after manual interruption; resume automatically when it expires, without asking the user to confirm each continuation.
+- [ ] Restart the timeout when further manual input occurs. Resume only with game focus, released controls, valid input and the same confirmed character/world context.
+- [ ] Continue the previously paused activity only when its ownership and prerequisites are still valid. For routes, rejoin the nearest admissible segment without skipping required gathering/travel events.
+- [ ] An explicit Stop cancels pending automatic recovery. Death, changed context, failed input, another active controller or bag protection must not be bypassed by the timer.
+
+### Inventory-full protection
+
+- [ ] Read trustworthy current bag capacity/free slots and expose an enable switch with a configurable minimum-free-slot threshold.
+- [ ] When the threshold is reached, finish or safely interrupt the current action, release owned input and pause gathering/farming/route work before further collection requests.
+- [ ] Show the inventory-related pause reason; unknown or stale capacity must not be treated as available space.
+- [ ] Keep inventory protection latched until capacity and the selected recovery policy allow continuation; a manual-pause timeout must not override it.
+- [ ] Do not add automatic sale, discard or decomposition as part of this protection.
 
 ## Later evaluation — no committed delivery
 
